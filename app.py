@@ -110,7 +110,22 @@ def main():
             st.subheader(f"🎯 Predicted Drowsiness Score: {drowsiness_score:.3f}")
 
             # Progress bar for visual representation
-            st.progress(drowsiness_score)
+            # Convert to percentage (0–100 integer)
+            progress_value = int(float(drowsiness_score) * 100)
+
+            # Progress bar for visual representation
+            st.progress(progress_value)
+
+            # Status classification
+            if drowsiness_score < 0.3:
+                st.success("🟢 **Status: Alert** 😊")
+                st.balloons()
+            elif drowsiness_score < 0.7:
+                st.warning("🟡 **Status: Drowsy** 😴")
+                st.write("⚠️ Consider taking a break or getting some fresh air.")
+            else:
+                st.error("🔴 **Status: Severely Drowsy (Asleep)** 💤")
+                st.write("🚨 **ALERT**: Immediate attention required! Stop driving if applicable.")
 
             # Status classification
             if drowsiness_score < 0.3:
